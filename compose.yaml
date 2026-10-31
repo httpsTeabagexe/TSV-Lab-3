@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${TSV_PORT:-8001}:8000"
+    environment:
+      TSV_DB_PATH: /app/data/notes.db
+    volumes:
+      - sqlite-data:/app/data
+volumes:
+  sqlite-data:
